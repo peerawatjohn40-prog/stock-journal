@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14211c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<title>สมุดบันทึกพอร์ตหุ้น</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7f6;--card:#fff;--ink:#14211c;--mute:#6b7b74;--line:#dde5e1;--up:#0f8a5f;--down:#d23c3c;--acc:#14211c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1714;--card:#17221e;--ink:#e8f0ec;--mute:#8da199;--line:#27362f;--up:#38c48e;--down:#f06565;--acc:#e8f0ec}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai",system-ui,sans-serif;line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:20px;margin:0 0 16px;font-weight:700}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.big{font-size:34px;font-weight:700;line-height:1.2}
+.sub{color:var(--mute);font-size:14px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.row>div{border-top:1px solid var(--line);padding-top:10px}
+.row b{display:block;font-size:16px}
+.up{color:var(--up)}.down{color:var(--down)}
+section{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:16px;margin:0 0 12px}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+button{font:inherit}
+.tabs button,.seg button{font-size:14px;padding:4px 12px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:8px;cursor:pointer}
+.tabs button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+svg{width:100%;height:auto;display:block}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:2px}
+input,select{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.seg{display:flex;gap:6px;grid-column:1/-1}
+.seg button{flex:1;padding:8px}
+.seg button.on.p{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.seg button.on.g{background:var(--up);border-color:var(--up);color:#fff}
+.seg button.on.l{background:var(--down);border-color:var(--down);color:#fff}
+.add{grid-column:1/-1;font-weight:500;padding:10px;border:0;border-radius:8px;background:var(--acc);color:var(--bg);cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--up);outline-offset:2px}
+.yr{border-top:1px solid var(--line);padding:14px 0}
+.yr:first-of-type{border-top:0;padding-top:0}
+.yh{display:flex;justify-content:space-between;align-items:baseline}
+.yh b{font-size:18px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:14px;margin-top:8px}
+.kv span:nth-child(odd){color:var(--mute)}
+.kv span:nth-child(even){text-align:right}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item .r{text-align:right;margin-left:auto}
+.del{background:none;border:0;color:var(--mute);cursor:pointer;font-size:18px;padding:4px 8px}
+.empty{color:var(--mute);font-size:14px;padding:8px 0}
+.lh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.lh select{width:auto;padding:4px 8px;font-size:14px}
+.lh h2{margin:0}
+
+/* PWA enhancement */
+.app-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.app-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.app-mark{width:40px;height:40px;border-radius:12px;background:var(--acc);display:grid;place-items:center;color:var(--bg);font-size:21px;font-weight:700;flex:none}
+.app-head h1{margin:0;font-size:19px}
+.status{font-size:11px;color:var(--mute);white-space:nowrap}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tool-btn{font-size:13px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);cursor:pointer}
+.tool-btn.primary{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.backup-note{font-size:12px;color:var(--mute);margin-top:9px}
+#restoreFile{display:none}
+section h2{letter-spacing:-.2px}
+.hero{box-shadow:0 5px 18px rgba(0,0,0,.035)}
+section{box-shadow:0 3px 12px rgba(0,0,0,.025)}
+button,.tool-btn{transition:transform .12s ease,opacity .12s ease}
+button:active,.tool-btn:active{transform:scale(.98)}
+@media(max-width:380px){.app-head{align-items:flex-start}.status{white-space:normal;text-align:right}.tools .tool-btn{flex:1}}
+
+</style>
+</head>
+<body>
+<main>
+<div class="app-head"><div class="app-brand"><div class="app-mark">฿</div><div><h1>สมุดบันทึกพอร์ตหุ้น</h1><div class="sub" style="font-size:11px">Stock Portfolio Journal</div></div></div><div class="status" id="appStatus">พร้อมใช้งาน</div></div>
+
+<div class="hero">
+  <div class="sub">ยอดเงินรวม</div>
+  <div class="big" id="total">0.00</div>
+  <div id="plLine" class="sub"></div>
+  <div class="row">
+    <div><span class="sub">เงินต้นรวม</span><b id="prin">0.00</b></div>
+    <div><span class="sub">กำไรรวม</span><b class="up" id="gain">0.00</b></div>
+    <div><span class="sub">ขาดทุนรวม</span><b class="down" id="loss">0.00</b></div>
+    <div><span class="sub">ทบต้นสะสม</span><b id="cum">0.00%</b></div>
+    <div><span class="sub">เฉลี่ยต่อปี (CAGR)</span><b id="cagr">0.00%</b></div>
+    <div><span class="sub">จำนวนปี</span><b id="ny">0</b></div>
+  </div>
+</div>
+
+<section>
+  <h2>สำรองและกู้คืนข้อมูล</h2>
+  <div class="tools">
+    <button type="button" class="tool-btn primary" id="backupBtn">↓ สำรองข้อมูล</button>
+    <button type="button" class="tool-btn" id="restoreBtn">↑ กู้คืนข้อมูล</button>
+    <input type="file" id="restoreFile" accept="application/json,.json">
+  </div>
+  <div class="backup-note">ส่งออกข้อมูลเป็นไฟล์ JSON เพื่อเก็บไว้ในเครื่องหรือ Google Drive และนำกลับมาใช้ได้ภายหลัง</div>
+</section>
+
+<section>
+  <h2>กราฟ</h2>
+  <div class="tabs">
+    <button id="t1" class="on" type="button">ยอดเงินสะสม</button>
+    <button id="t2" type="button">ผลตอบแทนรายปี</button>
+  </div>
+  <div id="chart"></div>
+</section>
+
+<section>
+  <h2>เพิ่มรายการ</h2>
+  <form id="f">
+    <label>วันที่<input type="date" id="date" required></label>
+    <label>จำนวนเงิน (บาท)<input type="number" id="amt" min="0" step="any" inputmode="decimal" required></label>
+    <div class="seg">
+      <button type="button" class="p on" data-k="p">เงินต้น</button>
+      <button type="button" class="g" data-k="g">กำไร</button>
+      <button type="button" class="l" data-k="l">ขาดทุน</button>
+    </div>
+    <button class="add" type="submit">บันทึกรายการ</button>
+  </form>
+</section>
+
+<section>
+  <h2>สรุปรายปี</h2>
+  <div id="years"></div>
+  <div class="note">ยอดต้นปีคือยอดสิ้นปีก่อนหน้า ซึ่งรวมกำไรที่สะสมมาแล้วทบเข้าเงินต้น "กำไรที่งอกจากกำไรสะสม" คือกำไรปีนี้ส่วนที่เกิดจากกำไรของปีก่อนๆ (ประมาณจากอัตราผลตอบแทนปีนั้น)</div>
+</section>
+
+<section>
+  <div class="lh"><h2>รายการทั้งหมด</h2><select id="fy" aria-label="กรองตามปี"></select></div>
+  <div id="list"></div>
+</section>
+</main>
+
+<script>
+(function(){
+var KEY="stock-journal-v2",items=[],kind="p",tab=1,fy="all";
+try{items=JSON.parse(localStorage.getItem(KEY)||"null")||[];
+ if(!items.length){var old=JSON.parse(localStorage.getItem("stock-journal-v1")||"[]");
+  old.forEach(function(o,i){items.push({id:o.id*10,date:o.date,kind:"p",amt:o.prin});items.push({id:o.id*10+1,date:o.date,kind:o.pl>=0?"g":"l",amt:Math.abs(o.pl)})})}}catch(e){items=[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+var fmt=function(n){return n.toLocaleString("th-TH",{minimumFractionDigits:2,maximumFractionDigits:2})};
+var sgn=function(n){return (n>0?"+":"")+fmt(n)};
+var pc=function(n){return (n>0?"+":"")+n.toFixed(2)+"%"};
+var cls=function(n){return n>0?"up":n<0?"down":""};
+var val=function(i){return i.kind=="l"?-i.amt:i.amt};
+var KN={p:"เงินต้น",g:"กำไร",l:"ขาดทุน"};
+$("date").value=(function(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})();
+
+Array.prototype.forEach.call(document.querySelectorAll(".seg button"),function(b){
+  b.onclick=function(){kind=b.dataset.k;Array.prototype.forEach.call(document.querySelectorAll(".seg button"),function(x){x.classList.toggle("on",x===b)})}});
+$("t1").onclick=function(){tab=1;$("t1").classList.add("on");$("t2").classList.remove("on");draw()};
+$("t2").onclick=function(){tab=2;$("t2").classList.add("on");$("t1").classList.remove("on");draw()};
+$("fy").onchange=function(){fy=$("fy").value;renderList()};
+
+$("f").onsubmit=function(e){
+  e.preventDefault();
+  var a=parseFloat($("amt").value);if(isNaN(a)||!$("date").value)return;
+  items.push({id:Date.now(),date:$("date").value,kind:kind,amt:a});
+  save();$("amt").value="";render();
+};
+
+function sorted(){return items.slice().sort(function(x,y){return x.date<y.date?-1:x.date>y.date?1:x.id-y.id})}
+
+function calc(){
+  var by={};
+  sorted().forEach(function(i){var y=i.date.slice(0,4);(by[y]=by[y]||[]).push(i)});
+  var ys=Object.keys(by).sort(),out=[],open=0,pcum=0,g=1;
+  ys.forEach(function(y){
+    var add=0,gain=0,loss=0;
+    by[y].forEach(function(i){if(i.kind=="p")add+=i.amt;else if(i.kind=="g")gain+=i.amt;else loss+=i.amt});
+    var pl=gain-loss,base=open+add,r=base>0?pl/base:0,carried=open-pcum,comp=carried*r;
+    g*=1+r;
+    var close=base+pl;
+    out.push({y:y,open:open,add:add,gain:gain,loss:loss,pl:pl,close:close,r:r*100,cum:(g-1)*100,comp:comp,own:pl-comp});
+    pcum+=add;open=close;
+  });
+  return out;
+}
+
+function render(){
+  var Y=calc(),P=0,G=0,L=0;
+  items.forEach(function(i){if(i.kind=="p")P+=i.amt;else if(i.kind=="g")G+=i.amt;else L+=i.amt});
+  var N=G-L,cum=Y.length?Y[Y.length-1].cum:0,n=Y.length;
+  var cagr=n&&cum>-100?(Math.pow(1+cum/100,1/n)-1)*100:0;
+  $("total").textContent=fmt(P+N);
+  $("prin").textContent=fmt(P);$("gain").textContent=fmt(G);$("loss").textContent=fmt(L);
+  var pl=$("plLine");pl.className="sub "+cls(N);
+  pl.textContent="กำไรสุทธิ "+sgn(N)+" ("+pc(P?N/P*100:0)+" ของเงินต้น)";
+  var c=$("cum");c.textContent=pc(cum);c.className=cls(cum);
+  var cg=$("cagr");cg.textContent=pc(cagr);cg.className=cls(cagr);
+  $("ny").textContent=n;
+
+  var h="";
+  if(!Y.length)h='<div class="empty">ยังไม่มีข้อมูล เพิ่มเงินต้นและกำไรขาดทุนที่ฟอร์มด้านบน</div>';
+  Y.slice().reverse().forEach(function(d){
+    h+='<div class="yr"><div class="yh"><b>ปี '+(+d.y+543)+' <span class="sub">('+d.y+')</span></b><b class="'+cls(d.pl)+'">'+pc(d.r)+'</b></div><div class="kv">'+
+    '<span>ยอดต้นปี (ทบจากปีก่อน)</span><span>'+fmt(d.open)+'</span>'+
+    '<span>เงินต้นที่เพิ่ม</span><span>'+fmt(d.add)+'</span>'+
+    '<span>กำไร</span><span class="up">'+fmt(d.gain)+'</span>'+
+    '<span>ขาดทุน</span><span class="down">'+fmt(d.loss)+'</span>'+
+    '<span>กำไรสุทธิปีนี้</span><span class="'+cls(d.pl)+'">'+sgn(d.pl)+'</span>'+
+    '<span>ยอดสิ้นปี</span><span><b>'+fmt(d.close)+'</b></span>'+
+    '<span>กำไรที่งอกจากกำไรสะสมปีก่อนๆ</span><span class="'+cls(d.comp)+'">'+sgn(d.comp)+'</span>'+
+    '<span>กำไรที่ได้จากเงินต้นปีนี้</span><span class="'+cls(d.own)+'">'+sgn(d.own)+'</span>'+
+    '<span>ทบต้นสะสมถึงสิ้นปี</span><span class="'+cls(d.cum)+'">'+pc(d.cum)+'</span></div></div>';
+  });
+  $("years").innerHTML=h;
+
+  var o='<option value="all">ทุกปี</option>';
+  Y.forEach(function(d){o+='<option value="'+d.y+'">'+(+d.y+543)+'</option>'});
+  if(fy!="all"&&!Y.some(function(d){return d.y==fy}))fy="all";
+  $("fy").innerHTML=o;$("fy").value=fy;
+  renderList();draw(Y);
+}
+
+function renderList(){
+  var h="",rows=sorted().filter(function(i){return fy=="all"||i.date.slice(0,4)==fy}).reverse();
+  if(!rows.length)h='<div class="empty">ไม่มีรายการ</div>';
+  rows.forEach(function(i){
+    var c=i.kind=="p"?"":i.kind=="g"?"up":"down";
+    h+='<div class="item"><div><b>'+KN[i.kind]+'</b><div class="sub">'+i.date+'</div></div>'+
+    '<div class="r '+c+'"><b>'+(i.kind=="l"?"-":i.kind=="g"?"+":"")+fmt(i.amt)+'</b></div>'+
+    '<button class="del" data-id="'+i.id+'" aria-label="ลบรายการ">×</button></div>';
+  });
+  $("list").innerHTML=h;
+  Array.prototype.forEach.call(document.querySelectorAll(".del"),function(b){
+    b.onclick=function(){items=items.filter(function(x){return String(x.id)!==b.dataset.id});save();render()}});
+}
+
+function draw(Y){
+  Y=Y||calc();
+  var el=$("chart");
+  if(!items.length){el.innerHTML='<div class="empty">กราฟจะแสดงเมื่อมีรายการ</div>';return}
+  var W=600,H=240,m={l:56,r:12,t:12,b:28},iw=W-m.l-m.r,ih=H-m.t-m.b,s="",A=[],B=[],pr=0,bal=0;
+  if(tab==1){
+    sorted().forEach(function(i){if(i.kind=="p")pr+=i.amt;bal+=val(i);A.push(bal);B.push(pr)});
+  }else A=Y.map(function(d){return d.r});
+  var all=A.concat(B,0),mx=Math.max.apply(null,all),mn=Math.min.apply(null,all);
+  if(mx==mn){mx+=1;mn-=1}
+  var pad=(mx-mn)*.1;mx+=pad;mn-=pad;if(tab==1&&mn<0&&Math.min.apply(null,all)>=0)mn=0;
+  var y=function(v){return m.t+(mx-v)/(mx-mn)*ih};
+  for(var k=0;k<=4;k++){var v=mn+(mx-mn)*k/4;
+    s+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/>'+
+    '<text x="'+(m.l-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+(tab==1?Math.round(v).toLocaleString("th-TH"):v.toFixed(1)+"%")+'</text>'}
+  s+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="var(--mute)" stroke-dasharray="4 3"/>';
+  var n=A.length;
+  if(tab==1){
+    var x=function(i){return m.l+(n>1?i/(n-1)*iw:iw/2)};
+    var line=function(arr,col,dash){return '<polyline points="'+arr.map(function(v,i){return x(i)+","+y(v)}).join(" ")+'" fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linejoin="round"'+(dash?' stroke-dasharray="6 4"':'')+'/>'+
+      arr.map(function(v,i){return '<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3" fill="'+col+'"/>'}).join("")};
+    s+=line(B,"var(--mute)",1)+line(A,"var(--up)");
+    s+='<text x="'+m.l+'" y="'+(H-6)+'" font-size="11" fill="var(--up)">● ยอดเงินรวม</text><text x="'+(m.l+90)+'" y="'+(H-6)+'" font-size="11" fill="var(--mute)">● เงินต้นสะสม</text>';
+  }else{
+    var bw=Math.min(48,iw/n*.6);
+    A.forEach(function(v,i){
+      var cx=m.l+(i+.5)*iw/n,y0=y(0),y1=y(v);
+      s+='<rect x="'+(cx-bw/2)+'" y="'+Math.min(y0,y1)+'" width="'+bw+'" height="'+Math.max(1,Math.abs(y1-y0))+'" rx="3" fill="'+(v>=0?"var(--up)":"var(--down)")+'"/>'+
+      '<text x="'+cx+'" y="'+(Math.min(y0,y1)-4)+'" text-anchor="middle" font-size="11" fill="var(--ink)">'+v.toFixed(1)+'%</text>'+
+      '<text x="'+cx+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="var(--mute)">'+(+Y[i].y+543)+'</text>';
+    });
+  }
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="กราฟพอร์ต">'+s+'</svg>';
+}
+
+// Backup and restore: preserves the existing stock-journal-v2 data structure.
+$("backupBtn").onclick=function(){
+  var payload={app:"stock-journal",version:2,exportedAt:new Date().toISOString(),items:items};
+  var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  var url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="stock-journal-backup-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+};
+$("restoreBtn").onclick=function(){$("restoreFile").click()};
+$("restoreFile").onchange=function(e){
+  var file=e.target.files&&e.target.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var data=JSON.parse(reader.result);
+      var incoming=Array.isArray(data)?data:data.items;
+      if(!Array.isArray(incoming))throw new Error("รูปแบบไฟล์ไม่ถูกต้อง");
+      var valid=incoming.every(function(i){
+        return i&&typeof i.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(i.date)&&
+          ["p","g","l"].indexOf(i.kind)>=0&&Number.isFinite(Number(i.amt))&&Number(i.amt)>=0;
+      });
+      if(!valid)throw new Error("พบรายการที่ข้อมูลไม่ถูกต้อง");
+      if(!confirm("กู้คืนข้อมูล "+incoming.length+" รายการ? การกู้คืนจะแทนที่รายการปัจจุบัน"))return;
+      items=incoming.map(function(i,n){return {id:Number.isFinite(Number(i.id))?Number(i.id):Date.now()+n,date:i.date,kind:i.kind,amt:Number(i.amt)}});
+      save();render();alert("กู้คืนข้อมูลเรียบร้อย");
+    }catch(err){alert("ไม่สามารถกู้คืนได้: "+err.message)}
+    finally{$("restoreFile").value=""}
+  };
+  reader.readAsText(file);
+};
+if("serviceWorker" in navigator && location.protocol!=="file:"){
+  window.addEventListener("load",function(){
+    navigator.serviceWorker.register("./sw.js").then(function(){
+      $("appStatus").textContent="พร้อมใช้งาน · รองรับออฟไลน์";
+    }).catch(function(){$("appStatus").textContent="พร้อมใช้งาน"});
+  });
+}
+render();
+})();
+</script>
+</body>
+</html>
